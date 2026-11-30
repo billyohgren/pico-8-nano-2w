@@ -1,15 +1,14 @@
 # Screen: Retroflag GPi Case (version 1). Included from config.txt instead
 # of hdmi.txt.
 #
-# UNTESTED on hardware. Nobody ships a full-KMS config for this case; the
-# panel line below is translated from Retroflag's legacy firmware block:
+# Nobody ships a full-KMS config for this case; the panel line below is
+# translated from Retroflag's legacy firmware block:
 #   dpi_output_format=0x6016  (18-bit 666, mode 6 / "CFG2")
 #   dpi_timings=240 1 38 10 20 320 1 20 4 4 0 0 0 60 0 6400000 1
-# Both sync polarities in the legacy timings are 1 (active high), matching
-# the generic overlay defaults. Do not add hsync-invert or vsync-invert:
-# those select active low. This corrects the translation; visible output
-# still needs hardware validation. If it is upside down, change rotate=90
-# to rotate=270.
+# The legacy polarity fields do not carry over. Found on hardware with a
+# register sweep (2026-11-30): VSYNC and DE must both be active low, HSYNC
+# active high (DPI_C=0x00012981). Either inversion alone shows nothing;
+# neither shows garbage. RGB order and pixel clock are correct as is.
 #
 # The panel scans as 240x320 portrait. Legacy firmware rotated it with
 # display_lcd_rotate; vc4 KMS can only do 0 or 180. Instead pico8-launch
@@ -32,6 +31,7 @@ dtparam=hactive=240,hfp=38,hsync=10,hbp=20
 dtparam=vactive=320,vfp=20,vsync=4,vbp=4
 dtparam=clock-frequency=6400000
 dtparam=rgb666-padhi
+dtparam=vsync-invert,de-invert
 dtparam=rotate=90
 
 # Speaker: firmware PWM audio (snd_bcm2835 "Headphones") moved to GPIO

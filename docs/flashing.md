@@ -135,7 +135,7 @@ You need the IP address for now: there is no mDNS yet, so `pico8.local` will
 not resolve. Check your router's client list, or read it from the serial
 console.
 
-## 4c. Retroflag GPi Case, version 1 (optional, untested)
+## 4c. Retroflag GPi Case, version 1 (optional, display verified)
 
 The image can drive the case's own LCD, speaker and buttons instead of
 HDMI. Open `config.txt` on PICO8BOOT and swap which line has the `#`:
@@ -159,13 +159,12 @@ What changes in that mode:
 - The case's safe-shutdown switch is not wired up. The OS runs from RAM,
   so cutting power is safe for the OS; only a save in progress can be lost.
 
-Nobody has run this on a case yet. The panel timings come from Retroflag's
-old firmware settings. If the picture is upside down, change `rotate=90` to
-`rotate=270` in `gpicase.txt`. If colours are swapped, change `rgb666-padhi`
-to `bgr666-padhi`. The sync signals use the generic overlay's active-high
-defaults, matching the legacy timings. Older profiles included
-`dtparam=hsync-invert,vsync-invert`; remove that line if present.
-Then send the `pico8-launch.log` from PICO8BOOT along with what you saw.
+A display diagnostic on a real case showed a clean, still picture with the
+correct colours using these settings (VSYNC and DE active low, the
+`dtparam=vsync-invert,de-invert` line). PICO-8 itself, with rotation, has
+not run on a case yet. If the picture is upside down, change `rotate=90` to
+`rotate=270` in `gpicase.txt`, and send the `pico8-launch.log` from
+PICO8BOOT along with what you saw.
 
 ## 5. Boot
 
