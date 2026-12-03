@@ -94,7 +94,6 @@ PICO-8. The closed GPU firmware is still most of a 3 s budget.
 ## Known gaps
 
 - No mDNS, so `pico8.local` does not resolve. Find the IP on your router.
-- No NTP yet; Splore TLS may still fail if the clock is 1970.
 
 ## Credits
 

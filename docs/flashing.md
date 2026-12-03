@@ -111,8 +111,9 @@ mode=splore
 missing or both lines stay commented. `splore` is the cartridge browser:
 local carts with a gamepad, or the Lexaloffle BBS if Wi-Fi is up.
 
-Online Splore needs a working clock for TLS. This image has CA certificates
-but no NTP client yet, so BBS downloads may fail until the clock is set.
+Online Splore needs a working clock for TLS. The Pi has no clock battery,
+so it sets the time over the internet (NTP) once Wi-Fi is up. Give it a few
+seconds after boot before downloading from the BBS.
 Local carts in Splore do not need the network.
 
 ## 4b. SSH (optional)
@@ -205,4 +206,3 @@ pico8-launch: found only pico8_64, which is 64-bit ...
   8.3). This is the main thing standing between you and `scp game.p8 pico8:`.
 - **Copy-install uses the whole card.** Unzip `pico8-fat-files.zip` onto a
   FAT32 volume of any size. `sdcard.img` is 256 MB if you flash it with Imager.
-- **No NTP yet.** Splore HTTPS may fail until the clock is right.

@@ -3,3 +3,8 @@
 # `wget: not an http or ftp url: https://...`
 CONFIG_FEATURE_WGET_HTTPS=y
 CONFIG_FEATURE_WGET_OPENSSL=y
+
+# The Pi has no RTC; without NTP the clock is 1970 and HTTPS fails.
+CONFIG_NTPD=y
+# CONFIG_FEATURE_NTPD_SERVER is not set
+# CONFIG_FEATURE_NTPD_CONF is not set
