@@ -113,6 +113,12 @@ connect() {
 		return 1
 	}
 
+	# The Pi has no RTC: the clock starts at 1970, and wget (Splore) then
+	# rejects every HTTPS certificate as "not yet valid" ("could not
+	# connect to BBS"). busybox ntpd keeps retrying until DNS and the
+	# network work, and steps the clock on its first answer.
+	ntpd -p pool.ntp.org >> "$LOG" 2>&1 || log "ntpd failed to start"
+
 	log "up"
 }
 
@@ -122,7 +128,7 @@ case "$1" in
 		( connect & ) >/dev/null 2>&1
 		;;
 	stop)
-		killall udhcpc wpa_supplicant 2>/dev/null
+		killall ntpd udhcpc wpa_supplicant 2>/dev/null
 		;;
 	restart|reload)
 		"$0" stop

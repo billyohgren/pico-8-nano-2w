@@ -3,10 +3,10 @@
 A PICO-8 console image for the Raspberry Pi Zero 2 W. Power on, PICO-8 comes
 up fullscreen. No desktop, no login prompt, no shell.
 
-> **Status: hardware beta.** Testers have booted this; KMS and PICO-8 start.
-> Bring a USB serial adapter for the first boot if you can — there is no
-> getty, so a black screen tells you nothing on its own. `pico8-launch.log`
-> on the FAT volume is the fallback.
+> **Status: works on hardware.** Tested on a Pi Zero 2 W over HDMI and in a
+> Retroflag GPi Case (v1). There is no getty, so if the screen stays black,
+> read `pico8-launch.log` on the FAT volume, or attach a USB serial adapter
+> (HDMI mode only).
 
 ## PICO-8 is not included
 
@@ -41,6 +41,10 @@ then:
 4. Optionally copy your SSH public key there as `authorized_keys`.
 5. Drop carts into `pico-8/carts`.
 6. Boot with HDMI and a USB keyboard.
+
+In a Retroflag GPi Case (version 1)? Swap two lines in `config.txt` to use
+its LCD, speaker and pad instead of HDMI. Tested on a real case. See
+[docs/flashing.md](docs/flashing.md#4c-retroflag-gpi-case-version-1-optional).
 
 `sdcard.img` is still there for Raspberry Pi Imager; it is a 256 MB card
 image, not a limit. The zip is how a 32 GB card stays 32 GB.
@@ -89,7 +93,6 @@ PICO-8. The closed GPU firmware is still most of a 3 s budget.
 ## Known gaps
 
 - No mDNS, so `pico8.local` does not resolve. Find the IP on your router.
-- No NTP yet; Splore TLS may still fail if the clock is 1970.
 
 ## Credits
 

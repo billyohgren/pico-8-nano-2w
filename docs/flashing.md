@@ -111,8 +111,9 @@ mode=splore
 missing or both lines stay commented. `splore` is the cartridge browser:
 local carts with a gamepad, or the Lexaloffle BBS if Wi-Fi is up.
 
-Online Splore needs a working clock for TLS. This image has CA certificates
-but no NTP client yet, so BBS downloads may fail until the clock is set.
+Online Splore needs a working clock for TLS. The Pi has no clock battery,
+so it sets the time over the internet (NTP) once Wi-Fi is up. Give it a few
+seconds after boot before downloading from the BBS.
 Local carts in Splore do not need the network.
 
 ## 4b. SSH (optional)
@@ -134,6 +135,36 @@ ssh root@<address>
 You need the IP address for now: there is no mDNS yet, so `pico8.local` will
 not resolve. Check your router's client list, or read it from the serial
 console.
+
+## 4c. Retroflag GPi Case, version 1 (optional)
+
+The image can drive the case's own LCD, speaker and buttons instead of
+HDMI. Open `config.txt` on PICO8BOOT and swap which line has the `#`:
+
+```
+#include hdmi.txt
+include gpicase.txt
+```
+
+What changes in that mode:
+
+- **Screen.** The LCD is on the GPIO header. Its panel is really 240x320
+  portrait, and KMS cannot turn it, so our SDL2 build turns the picture
+  instead. PICO-8 fills the 240-line height.
+- **Sound** comes from the case speaker (PWM on GPIO 18/19).
+- **Buttons.** The built-in pad is an Xbox 360-style USB pad and needs no
+  setup. If the D-pad does nothing, hold Select (or Start on newer cases)
+  and press Up to switch it to hat mode.
+- **No serial console.** GPIO 14/15 carry pixel data. Use
+  `pico8-launch.log` on PICO8BOOT instead.
+- The case's safe-shutdown switch is not wired up. The OS runs from RAM,
+  so cutting power is safe for the OS; only a save in progress can be lost.
+
+Tested on a real case: picture, sound, all buttons, Wi-Fi and Splore
+downloads work. If your picture is upside down, change `rotate=90` to
+`rotate=270` in `gpicase.txt`. If something else is wrong, send the
+`pico8-launch.log` from PICO8BOOT along with what you saw. The display
+diagnostic used to find the settings is kept in `board/pico8/diagnostics/`.
 
 ## 5. Boot
 
@@ -174,4 +205,3 @@ pico8-launch: found only pico8_64, which is 64-bit ...
   8.3). This is the main thing standing between you and `scp game.p8 pico8:`.
 - **Copy-install uses the whole card.** Unzip `pico8-fat-files.zip` onto a
   FAT32 volume of any size. `sdcard.img` is 256 MB if you flash it with Imager.
-- **No NTP yet.** Splore HTTPS may fail until the clock is right.
