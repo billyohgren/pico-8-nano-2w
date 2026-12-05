@@ -46,6 +46,8 @@ In a Retroflag GPi Case (version 1)? Swap two lines in `config.txt` to use
 its LCD, speaker and pad instead of HDMI. Tested on a real case. See
 [docs/flashing.md](docs/flashing.md#4c-retroflag-gpi-case-version-1-optional).
 
+<img src="docs/images/gpi-case.jpg" alt="PICO-8 running in a Retroflag GPi Case" width="360">
+
 `sdcard.img` is still there for Raspberry Pi Imager; it is a 256 MB card
 image, not a limit. The zip is how a 32 GB card stays 32 GB.
 
